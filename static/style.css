@@ -1,0 +1,289 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #f4f5f7;
+    color: #222;
+    font-family: Tahoma, Arial, sans-serif;
+    line-height: 1.5;
+    padding: 20px;
+}
+
+.sidebar {
+    background: #ffffff;
+    border: 1px solid #ccc;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.brand h2 {
+    font-size: 18px;
+}
+
+.brand span {
+    font-size: 12px;
+    color: #666;
+}
+
+.nav-title {
+    margin-top: 12px;
+    font-size: 12px;
+    color: #666;
+}
+
+.nav-link {
+    display: inline-block;
+    margin-top: 8px;
+    margin-left: 12px;
+    color: #0056b3;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.sidebar-bottom {
+    margin-top: 12px;
+    font-size: 12px;
+    color: #444;
+}
+
+.main {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.topbar {
+    background: #ffffff;
+    border: 1px solid #ccc;
+    padding: 15px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.eyebrow {
+    font-size: 11px;
+    color: #666;
+}
+
+.welcome {
+    background: #ffffff;
+    border: 1px solid #ccc;
+    padding: 15px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.welcome p {
+    font-size: 13px;
+    color: #555;
+    margin-top: 4px;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    padding: 8px 14px;
+    border: 1px solid #888;
+    background: #e9ecef;
+    color: #222;
+    font-size: 13px;
+}
+
+.primary-btn {
+    width: 100%;
+    margin-top: 15px;
+    padding: 10px;
+    background: #2b6cb0;
+    color: #fff;
+    border-color: #2b6cb0;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    background: #ffffff;
+    border: 1px solid #ccc;
+    padding: 15px;
+}
+
+.stat-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #555;
+}
+
+.stat-card h2 {
+    font-size: 20px;
+    margin: 10px 0 4px;
+}
+
+.stat-card p {
+    font-size: 12px;
+    color: #666;
+}
+
+.main-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.panel {
+    background: #ffffff;
+    border: 1px solid #ccc;
+    padding: 15px;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.panel-heading h2 {
+    font-size: 16px;
+}
+
+.form-group {
+    margin-top: 12px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #aaa;
+    background: #fff;
+    color: #222;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+}
+
+.warning-box {
+    margin-top: 14px;
+    padding: 10px;
+    background: #fff8e6;
+    border: 1px solid #e0c070;
+    font-size: 12px;
+}
+
+.warning-box p {
+    margin-top: 5px;
+    color: #444;
+}
+
+.result {
+    margin-top: 12px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    font-size: 13px;
+}
+
+.result.success {
+    background: #e6f4ea;
+    border-color: #34a853;
+    color: #137333;
+}
+
+.result.error {
+    background: #fce8e6;
+    border-color: #ea4335;
+    color: #c5221f;
+}
+
+.history-panel {
+    margin-top: 20px;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+th,
+td {
+    text-align: right;
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background: #f8f9fa;
+}
+
+.empty {
+    text-align: center;
+    color: #666;
+}
+
+.status-success {
+    color: #137333;
+}
+
+.status-failed {
+    color: #c5221f;
+}
+
+footer {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 12px;
+    color: #666;
+}
+
+@media (max-width: 750px) {
+    .stats,
+    .main-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar,
+    .welcome {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+}
