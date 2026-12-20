@@ -62,9 +62,7 @@ def get_history():
         })
 
 
-# =====================================
-# إيداع
-# =====================================
+
 
 @app.route("/deposit", methods=["POST"])
 def deposit():
@@ -115,20 +113,20 @@ def withdraw():
             "error": "مبلغ غير صالح"
         }), 400
 
-    # الخطوة 1: قراءة الرصيد
+   
     current_balance = accounts[account_id]
 
-    # الخطوة 2: التحقق من الرصيد
+    
     if current_balance < amount:
         record_transaction("withdraw", account_id, amount, False)
         return jsonify({
             "error": "الرصيد غير كافٍ"
         }), 400
 
-    # الخطوة 3: نافذة زمنية ضعيفة لحالة السباق
+    
     time.sleep(RACE_DELAY)
 
-    # الخطوة 4: تحديث الرصيد
+    
     accounts[account_id] = current_balance - amount
     record_transaction("withdraw", account_id, amount, True)
 
@@ -140,10 +138,7 @@ def withdraw():
     })
 
 
-# =====================================
-# تحويل
-# ضعيف عمداً (ثغرة حالة السباق)
-# =====================================
+
 
 @app.route("/transfer", methods=["POST"])
 def transfer():
@@ -169,21 +164,21 @@ def transfer():
             "error": "مبلغ غير صالح"
         }), 400
 
-    # الخطوة 1: قراءة الأرصدة
+   
     sender_balance = accounts[sender]
     receiver_balance = accounts[receiver]
 
-    # الخطوة 2: التحقق من رصيد المرسل
+    
     if sender_balance < amount:
         record_transaction("transfer", f"{sender} -> {receiver}", amount, False)
         return jsonify({
             "error": "الرصيد غير كافٍ"
         }), 400
 
-    # الخطوة 3: نافذة زمنية ضعيفة لحالة السباق
+
     time.sleep(RACE_DELAY)
 
-    # الخطوة 4: تحديث الأرصدة
+    
     accounts[sender] = sender_balance - amount
     accounts[receiver] = receiver_balance + amount
     record_transaction("transfer", f"{sender} -> {receiver}", amount, True)
@@ -198,9 +193,7 @@ def transfer():
     })
 
 
-# =====================================
-# إعادة ضبط البنك
-# =====================================
+
 
 @app.route("/reset", methods=["POST"])
 def reset():
@@ -217,9 +210,7 @@ def reset():
     })
 
 
-# =====================================
-# تشغيل الخادم
-# =====================================
+
 
 if __name__ == "__main__":
 
