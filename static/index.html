@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بنك نيرو | مختبر الأمان</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<aside class="sidebar">
+    <div class="brand">
+        <div class="brand-logo">N</div>
+        <div>
+            <h2>بنك نيرو</h2>
+            <span>مختبر الأمان</span>
+        </div>
+    </div>
+
+    <p class="nav-title">مساحة العمل</p>
+    <a href="#dashboard" class="nav-link active">لوحة التحكم</a>
+    <a href="#operations" class="nav-link">العمليات</a>
+    <a href="#history" class="nav-link">سجل النشاط</a>
+    <a href="#security" class="nav-link">مختبر الأمان</a>
+
+    <div class="sidebar-bottom">
+        <span class="online-dot"></span>
+        الخادم متصل
+        <small>127.0.0.1:5000</small>
+    </div>
+</aside>
+
+<main class="main">
+
+    <header class="topbar">
+        <div>
+            <span class="eyebrow">البيئة المصرفية</span>
+            <h1>لوحة التحكم</h1>
+        </div>
+
+        <div class="profile">
+            <div class="avatar">N</div>
+            <div>
+                <strong>المدير</strong>
+                <small>باحث أمني</small>
+            </div>
+        </div>
+    </header>
+
+    <section class="welcome" id="dashboard">
+        <div>
+            <span class="eyebrow">مركز التحكم</span>
+            <h2>مرحباً بك في بنك نيرو</h2>
+            <p>إدارة حساباتك ومراقبة العمليات المصرفية.</p>
+        </div>
+
+        <button class="secondary-btn" id="resetBtn">
+            إعادة ضبط البيئة
+        </button>
+    </section>
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span>الحساب 1001</span>
+                <span class="account-icon">01</span>
+            </div>
+            <h2 id="balance1001">جارٍ التحميل...</h2>
+            <p>الحساب الأساسي</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span>الحساب 1002</span>
+                <span class="account-icon">02</span>
+            </div>
+            <h2 id="balance1002">جارٍ التحميل...</h2>
+            <p>الحساب الثانوي</p>
+        </div>
+
+        <div class="stat-card system-card">
+            <div class="stat-top">
+                <span>حالة النظام</span>
+                <span class="online-dot"></span>
+            </div>
+            <h2 class="system-online" id="serverStatus">متصل</h2>
+            <p>واجهة Flask البرمجية متصلة</p>
+        </div>
+
+    </section>
+
+    <section class="main-grid">
+
+        <div class="panel" id="operations">
+
+            <div class="panel-heading">
+                <div>
+                    <span class="eyebrow">العمليات المصرفية</span>
+                    <h2>معاملة جديدة</h2>
+                </div>
+                <span class="panel-icon">+</span>
+            </div>
+
+            <div class="form-group">
+                <label>نوع المعاملة</label>
+                <select id="operation">
+                    <option value="deposit">إيداع</option>
+                    <option value="withdraw">سحب</option>
+                    <option value="transfer">تحويل</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>الحساب المصدر</label>
+                <select id="fromAccount">
+                    <option value="1001">الحساب 1001</option>
+                    <option value="1002">الحساب 1002</option>
+                </select>
+            </div>
+
+            <div class="form-group" id="toField" hidden>
+                <label>الحساب المستلم</label>
+                <select id="toAccount">
+                    <option value="1002">الحساب 1002</option>
+                    <option value="1001">الحساب 1001</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>المبلغ (دينار أردني)</label>
+                <input
+                    type="number"
+                    id="amount"
+                    min="1"
+                    step="1"
+                    placeholder="أدخل المبلغ"
+                >
+            </div>
+
+            <button class="primary-btn" id="submitBtn">
+                تنفيذ المعاملة
+            </button>
+
+            <div id="result" class="result" hidden></div>
+
+        </div>
+
+        
+
+    </section>
+
+    <section class="panel history-panel" id="history">
+
+        <div class="panel-heading">
+            <div>
+                <span class="eyebrow">النشاط الأخير</span>
+                <h2>سجل المعاملات</h2>
+            </div>
+
+            <button class="secondary-btn" id="clearHistory">
+                مسح السجل
+            </button>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>النوع</th>
+                        <th>الحساب</th>
+                        <th>المبلغ</th>
+                        <th>الحالة</th>
+                        <th>الوقت</th>
+                    </tr>
+                </thead>
+
+                <tbody id="historyBody">
+                    <tr>
+                        <td colspan="5" class="empty">
+                            لا توجد معاملات حتى الآن.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+    <footer>
+        بنك نيرو <span>·</span> مختبر أمني تعليمي <span>·</span> 2026
+    </footer>
+
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
